@@ -48,13 +48,7 @@ linux/amd64|linux/arm64|darwin/arm64)
  (cd "$tmp/source" && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${tag#v}" -o "$tmp/gtach" ./cmd/gtach)
  ;;
 esac
-BINDIR=${GTACH_INSTALL_DIR:-}
-if [ -z "$BINDIR" ]; then
- for d in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin"; do
-  if [ -w "$d" ]; then BINDIR=$d; break; fi
- done
-fi
-BINDIR=${BINDIR:-$HOME/.local/bin}
+BINDIR=${GTACH_INSTALL_DIR:-$HOME/.local/bin}
 mkdir -p "$BINDIR"
 install -m 0755 "$tmp/gtach" "$BINDIR/gtach"
 echo "installed $BINDIR/gtach ($tag)"

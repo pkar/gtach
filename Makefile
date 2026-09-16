@@ -5,8 +5,7 @@ LDFLAGS ?= -s -w -X main.version=$(VERSION)
 ifdef PREFIX
 BINDIR ?= $(PREFIX)/bin
 else
-BINDIR ?= $(shell for d in /opt/homebrew/bin /usr/local/bin "$$HOME/.local/bin"; do \
- [ -w "$$d" ] && { echo "$$d"; exit; }; done; echo "$$HOME/.local/bin")
+BINDIR ?= $(HOME)/.local/bin
 endif
 
 .PHONY: all build test vet install uninstall clean

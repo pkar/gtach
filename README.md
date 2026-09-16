@@ -23,9 +23,9 @@ curl -fsSLO https://raw.githubusercontent.com/pkar/gtach/main/install.sh
 sh install.sh
 ```
 
-The installer verifies SHA-256 checksums for Linux amd64/arm64 and macOS arm64 binaries. On other Linux/macOS targets it builds the same release tag with Go. Set `GTACH_INSTALL_DIR` to choose the install directory. Checksums detect corruption; they are not independent signatures.
+The installer verifies SHA-256 checksums for Linux amd64/arm64 and macOS arm64 binaries. On other Linux/macOS targets it builds the same release tag with Go. It installs to `~/.local/bin` by default; set `GTACH_INSTALL_DIR` to choose another directory. Checksums detect corruption; they are not independent signatures.
 
-Build locally with `make`, or install with `make install PREFIX="$HOME/.local"`.
+Build locally with `make`, or install to `~/.local/bin` with `make install`. Set `PREFIX` or `BINDIR` to override the destination.
 
 ## CLI
 
