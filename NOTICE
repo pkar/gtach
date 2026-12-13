@@ -1,0 +1,11 @@
+gtach
+Copyright (c) 2026 pkar
+
+Licensed under the MIT License (LICENSE).
+
+This product includes:
+
+- github.com/creack/pty, Copyright (c) 2011 Keith Rarick, under the MIT
+  license (its LICENSE file).
+- golang.org/x/sys and golang.org/x/term, Copyright 2009 The Go Authors,
+  under the BSD 3-Clause license (their LICENSE files).
